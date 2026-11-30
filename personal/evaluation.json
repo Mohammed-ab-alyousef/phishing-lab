@@ -1,0 +1,74 @@
+{
+  "source": "https://archive.ics.uci.edu/dataset/967/phiusiil+phishing+url+dataset",
+  "source_authors": "Arvind Prasad and Shalini Chandra (2024)",
+  "source_license": "CC BY 4.0",
+  "source_archive_sha256": "0a639fd03aea6308c5b1c10c92aa23c2ce1505447a9137271865cd0badc9a59a",
+  "public_suffix_sha256": "e2ec22b08f0ea2104c850e8d52be113ec3729621696356b7436e96ca67ec6837",
+  "sampled_rows": 80000,
+  "rejected_rows": 3,
+  "ambiguous_or_duplicate_rows_removed": 662,
+  "retained_rows": 79335,
+  "classes": {
+    "0": 39996,
+    "1": 39339
+  },
+  "split": "5 group-stratified folds by offline public-suffix registrable domain; folds 0/1 held for test/validation, 2/3/4 for train",
+  "train_rows": 47601,
+  "train_domains": 40529,
+  "validation": {
+    "rows": 15867,
+    "accuracy_at_0_5": 0.8748345622991114,
+    "precision_at_0_5": 0.9453361599030891,
+    "recall_at_0_5": 0.793467208947636,
+    "f1_at_0_5": 0.8627694859038143,
+    "average_precision": 0.9474153459332256,
+    "confusion_at_0_5": [
+      [
+        7638,
+        361
+      ],
+      [
+        1625,
+        6243
+      ]
+    ],
+    "low_score_share": 0.20577298796243776,
+    "phishing_fraction_in_low_group": 0.07228177641653905,
+    "high_score_share": 0.4122392386714565,
+    "phishing_fraction_in_high_group": 0.9500076440911176
+  },
+  "test": {
+    "rows": 15867,
+    "accuracy_at_0_5": 0.8830276674859772,
+    "precision_at_0_5": 0.9467895362663495,
+    "recall_at_0_5": 0.8096085409252669,
+    "f1_at_0_5": 0.8728418744861606,
+    "average_precision": 0.951557033051746,
+    "confusion_at_0_5": [
+      [
+        7641,
+        358
+      ],
+      [
+        1498,
+        6370
+      ]
+    ],
+    "low_score_share": 0.20558391630427933,
+    "phishing_fraction_in_low_group": 0.07388105456774985,
+    "high_score_share": 0.4209995588327976,
+    "phishing_fraction_in_high_group": 0.95
+  },
+  "vocabulary": 20000,
+  "low_threshold": 0.10956122016399976,
+  "high_threshold": 0.5107268285616818,
+  "original_university_test_used": false,
+  "limitations": [
+    "Single historical source, not a time-held-out or independently collected live URL assessment",
+    "Lexical signals only; no page content, redirect resolution, DNS/TLS or live threat-feed check",
+    "A low score is not proof of safety; calibrated live-world probabilities are not established",
+    "Training excludes non-ASCII raw URLs; punycode/international domains require review",
+    "Dataset collection artifacts, class prevalence and path-length cues may inflate benchmark performance"
+  ],
+  "seconds": 9.849490900000092
+}
